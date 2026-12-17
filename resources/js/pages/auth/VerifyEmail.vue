@@ -45,3 +45,79 @@ defineProps<{
         </TextLink>
     </Form>
 </template>
+
+<style>
+.login-form {
+    position: relative;
+}
+
+.field-enter {
+    animation: field-enter 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.field-enter-delay {
+    animation-delay: 90ms;
+}
+
+.remember-enter {
+    animation: field-enter 550ms 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.login-button {
+    animation: field-enter 550ms 270ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    position: relative;
+}
+
+.login-button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-120%) skewX(-18deg);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 30%), transparent);
+    transition: transform 650ms ease;
+}
+
+.login-button:hover::after {
+    transform: translateX(120%) skewX(-18deg);
+}
+
+.signup-enter {
+    animation: field-enter 550ms 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.status-enter-active,
+.status-leave-active {
+    transition: all 220ms ease;
+}
+
+.status-enter-from,
+.status-leave-to {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+}
+
+@keyframes field-enter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .field-enter,
+    .remember-enter,
+    .login-button,
+    .signup-enter {
+        animation: none;
+    }
+
+    .login-button,
+    .login-input {
+        transition-duration: 0.01ms;
+    }
+}
+</style>

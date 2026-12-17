@@ -146,6 +146,11 @@ defineProps<{
     transition: color 0.2s ease-in-out;
 }
 
+.hover\:text-link:hover {
+    color: #3b82f6; 
+    color: var(--tw-text-opacity) #3b82f6; 
+}
+
 @media (prefers-reduced-motion: reduce) {
     .login-form {
         animation: none;
