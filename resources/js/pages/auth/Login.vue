@@ -30,10 +30,7 @@ defineProps<{
     <Head title="Login" />
 
     <Transition name="status">
-        <div
-            v-if="status"
-            class="mb-5 rounded-xl border border-emerald-200/70 bg-emerald-50 px-4 py-3 text-center text-sm font-medium text-emerald-700 shadow-sm dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300"
-        >
+        <div v-if="status" class="status-message">
             {{ status }}
         </div>
     </Transition>
@@ -42,11 +39,11 @@ defineProps<{
         v-bind="store.form()"
         :reset-on-success="['password']"
         v-slot="{ errors, processing }"
-        class="login-form flex flex-col gap-7"
+        class="login-form"
     >
-        <div class="grid gap-5">
-            <div class="field-enter grid gap-2.5">
-                <Label for="email" class="text-sm font-semibold">Email address</Label>
+        <div class="form-fields">
+            <div class="field-enter">
+                <Label for="email" class="field-label">Email address</Label>
 
                 <Input
                     id="email"
@@ -56,20 +53,20 @@ defineProps<{
                     v-focus
                     autocomplete="email"
                     placeholder="Enter your email"
-                    class="login-input h-12 rounded-lg border-border/80 bg-background px-4 transition-all duration-200 focus:-translate-y-px focus:border-sky-500 focus:ring-4 focus:ring-sky-100 dark:focus:ring-sky-950/60"
+                    class="login-input"
                 />
 
                 <InputError :message="errors.email" />
             </div>
 
-            <div class="field-enter field-enter-delay grid gap-2.5">
-                <div class="flex items-center justify-between">
-                    <Label for="password" class="text-sm font-semibold">Password</Label>
+            <div class="field-enter field-enter-delay">
+                <div class="password-heading">
+                    <Label for="password" class="field-label">Password</Label>
 
                     <TextLink
                         v-if="canResetPassword"
                         :href="request()"
-                        class="text-sm font-medium text-sky-600 transition-colors duration-200 hover:text-sky-800 dark:text-sky-400 dark:hover:text-sky-300"
+                        class="forgot-link"
                     >
                         Forgot password?
                     </TextLink>
@@ -81,29 +78,22 @@ defineProps<{
                     required
                     autocomplete="current-password"
                     placeholder="Enter your password"
-                    class="login-input h-12 rounded-lg border-border/80 bg-background px-4 transition-all duration-200 focus:-translate-y-px focus:border-sky-500 focus:ring-4 focus:ring-sky-100 dark:focus:ring-sky-950/60"
+                    class="login-input"
                 />
 
                 <InputError :message="errors.password" />
             </div>
 
-            <div class="remember-enter flex items-center justify-between">
-                <Label
-                    for="remember"
-                    class="flex cursor-pointer items-center space-x-3 text-sm text-foreground/80 transition-colors duration-200 hover:text-sky-600"
-                >
-                    <Checkbox
-                        id="remember"
-                        name="remember"
-                        class="size-4 transition-transform duration-200 hover:scale-110"
-                    />
+            <div class="remember-enter">
+                <Label for="remember" class="remember-label">
+                    <Checkbox id="remember" name="remember" class="remember-checkbox" />
                     <span>Remember me</span>
                 </Label>
             </div>
 
             <Button
                 type="submit"
-                class="login-button h-12 w-full rounded-lg bg-sky-500 text-base font-semibold text-white shadow-lg shadow-sky-500/20 transition-all duration-300 hover:-translate-y-px hover:bg-sky-600 hover:shadow-xl hover:shadow-sky-500/30 focus-visible:ring-sky-500 active:translate-y-0 active:scale-[0.98]"
+                class="login-button"
                 :disabled="processing"
                 data-test="login-button"
             >
@@ -112,48 +102,200 @@ defineProps<{
             </Button>
         </div>
 
-        <div class="signup-enter text-center text-sm text-muted-foreground">
+        <div class="signup-enter">
             Don't have an account?
-            <TextLink
-                :href="register()"
-                class="ml-1 font-semibold text-sky-600 transition-colors duration-200 hover:text-sky-800 dark:text-sky-400 dark:hover:text-sky-300"
-            >
+            <TextLink :href="register()" class="signup-link">
                 Sign up
             </TextLink>
         </div>
     </Form>
 </template>
 
-<style scoped>
+<style>
 .login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
     animation: fadeIn 0.5s ease-in-out;
-
 }
 
-.login-input {
-    transition: all 0.2s ease-in-out;
+.status-message {
+    margin-bottom: 1.25rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(167, 243, 208, 0.7);
+    border-radius: 0.75rem;
+    background: #ecfdf5;
+    color: #047857;
+    text-align: center;
+    font-size: 0.875rem;
+    font-weight: 500;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
-.animation-delay {
+.status-enter-active,
+.status-leave-active {
+    transition: opacity 0.2s ease;
+}
+
+.status-enter-from,
+.status-leave-to {
+    opacity: 0;
+}
+
+.form-fields {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.field-enter {
+    display: grid;
+    gap: 0.625rem;
+}
+
+.field-enter-delay {
     animation-delay: 0.1s;
 }
 
-.checkbox {
-    transition: transform 0.2s ease-in-out;
+.field-label {
+    font-size: 0.875rem;
+    font-weight: 600;
 }
 
-.text-link {
+.password-heading,
+.remember-enter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.login-input {
+    height: 3rem;
+    padding: 0 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid hsl(var(--border) / 0.8);
+    background: hsl(var(--background));
+    transition: all 0.2s ease-in-out;
+}
+
+.login-input:focus {
+    transform: translateY(-1px);
+    border-color: #0ea5e9;
+    outline: none;
+    box-shadow: 0 0 0 4px #e0f2fe;
+}
+
+.forgot-link,
+.signup-link {
+    color: #0284c7;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
     transition: color 0.2s ease-in-out;
 }
 
-.hover\:text-link:hover {
-    color: #3b82f6; 
-    color: var(--tw-text-opacity) #3b82f6; 
+.forgot-link:hover,
+.signup-link:hover {
+    color: #075985;
+}
+
+.remember-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: hsl(var(--foreground) / 0.8);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: color 0.2s ease-in-out;
+}
+
+.remember-label:hover {
+    color: #0284c7;
+}
+
+.remember-checkbox {
+    width: 1rem;
+    height: 1rem;
+    transition: transform 0.2s ease-in-out;
+}
+
+.remember-checkbox:hover {
+    transform: scale(1.1);
+}
+
+.login-button {
+    width: 100%;
+    height: 3rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: #0ea5e9;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.2);
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+.login-button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: #0284c7;
+    box-shadow: 0 20px 25px -5px rgba(14, 165, 233, 0.3);
+}
+
+.login-button:focus-visible {
+    outline: 3px solid #0ea5e9;
+    outline-offset: 2px;
+}
+
+.login-button:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+}
+
+.login-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.signup-enter {
+    text-align: center;
+    font-size: 0.875rem;
+    color: hsl(var(--muted-foreground));
+}
+
+.signup-link {
+    margin-left: 0.25rem;
+}
+
+:global(.dark) .status-message {
+    border-color: rgba(6, 95, 70, 0.6);
+    background: rgba(2, 44, 34, 0.4);
+    color: #6ee7b7;
+}
+
+:global(.dark) .forgot-link,
+:global(.dark) .signup-link {
+    color: #38bdf8;
+}
+
+:global(.dark) .forgot-link:hover,
+:global(.dark) .signup-link:hover {
+    color: #7dd3fc;
+}
+
+:global(.dark) .login-input:focus {
+    box-shadow: 0 0 0 4px rgba(8, 47, 73, 0.6);
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .login-form {
+    .login-form,
+    .login-input,
+    .login-button,
+    .forgot-link,
+    .signup-link,
+    .remember-label,
+    .remember-checkbox {
         animation: none;
+        transition: none;
     }
 }
 

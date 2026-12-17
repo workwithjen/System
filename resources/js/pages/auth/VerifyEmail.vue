@@ -24,7 +24,7 @@ defineProps<{
 
     <div
         v-if="status === 'verification-link-sent'"
-        class="mb-4 text-center text-sm font-medium text-green-600"
+        class="status-message"
     >
         A new verification link has been sent to the email address you provided
         during registration.
@@ -32,15 +32,19 @@ defineProps<{
 
     <Form
         v-bind="send.form()"
-        class="space-y-6 text-center"
+        class="verification-actions login-form"
         v-slot="{ processing }"
     >
-        <Button :disabled="processing" variant="secondary">
+        <Button
+            :disabled="processing"
+            variant="secondary"
+            class="verification-button login-button"
+        >
             <Spinner v-if="processing" />
             Resend verification email
         </Button>
 
-        <TextLink :href="logout()" as="button" class="mx-auto block text-sm">
+        <TextLink :href="logout()" as="button" class="signup-link verification-logout">
             Log out
         </TextLink>
     </Form>
@@ -48,76 +52,113 @@ defineProps<{
 
 <style>
 .login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.verification-actions {
+    width: 100%;
+}
+
+.status-message {
+    margin-bottom: 1.25rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(167, 243, 208, 0.7);
+    border-radius: 0.75rem;
+    background: #ecfdf5;
+    color: #047857;
+    text-align: center;
+    font-size: 0.875rem;
+    font-weight: 500;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.verification-button {
     position: relative;
-}
-
-.field-enter {
-    animation: field-enter 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.field-enter-delay {
-    animation-delay: 90ms;
-}
-
-.remember-enter {
-    animation: field-enter 550ms 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .login-button {
-    animation: field-enter 550ms 270ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    position: relative;
+    width: 100%;
+    height: 3rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: #0ea5e9;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.2);
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
 }
 
-.login-button::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    transform: translateX(-120%) skewX(-18deg);
-    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 30%), transparent);
-    transition: transform 650ms ease;
+.login-button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: #0284c7;
+    box-shadow: 0 20px 25px -5px rgba(14, 165, 233, 0.3);
 }
 
-.login-button:hover::after {
-    transform: translateX(120%) skewX(-18deg);
+.login-button:focus-visible {
+    outline: 3px solid #0ea5e9;
+    outline-offset: 2px;
 }
 
-.signup-enter {
-    animation: field-enter 550ms 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.login-button:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
 }
 
-.status-enter-active,
-.status-leave-active {
-    transition: all 220ms ease;
+.login-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
 }
 
-.status-enter-from,
-.status-leave-to {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.98);
+.signup-link {
+    color: #0284c7;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease-in-out;
 }
 
-@keyframes field-enter {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.signup-link:hover {
+    color: #075985;
+}
+
+.verification-logout {
+    align-self: center;
+}
+
+:global(.dark) .status-message {
+    border-color: rgba(6, 95, 70, 0.6);
+    background: rgba(2, 44, 34, 0.4);
+    color: #6ee7b7;
+}
+
+:global(.dark) .signup-link {
+    color: #38bdf8;
+}
+
+:global(.dark) .signup-link:hover {
+    color: #7dd3fc;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .field-enter,
-    .remember-enter,
+    .login-form,
     .login-button,
-    .signup-enter {
+    .signup-link {
         animation: none;
+        transition: none;
     }
+}
 
-    .login-button,
-    .login-input {
-        transition-duration: 0.01ms;
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
     }
 }
 </style>
+

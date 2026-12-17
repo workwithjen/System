@@ -50,20 +50,18 @@ const toggleRecoveryMode = (clearErrors: () => void): void => {
 <template>
     <Head title="Two-factor authentication" />
 
-    <div class="space-y-6">
+    <div class="login-form two-factor-form">
         <template v-if="!showRecoveryInput">
             <Form
                 v-bind="store.form()"
-                class="space-y-4"
+                class="two-factor-form-fields"
                 reset-on-error
                 @error="code = ''"
                 #default="{ errors, processing, clearErrors }"
             >
                 <input type="hidden" name="code" :value="code" />
-                <div
-                    class="flex flex-col items-center justify-center space-y-3 text-center"
-                >
-                    <div class="flex w-full items-center justify-center">
+                <div class="otp-field">
+                    <div class="otp-input-wrapper">
                         <InputOTP
                             id="otp"
                             v-model="code"
@@ -82,14 +80,14 @@ const toggleRecoveryMode = (clearErrors: () => void): void => {
                     </div>
                     <InputError :message="errors.code" />
                 </div>
-                <Button type="submit" class="w-full" :disabled="processing"
+                <Button type="submit" class="continue-button" :disabled="processing"
                     >Continue</Button
                 >
-                <div class="text-center text-sm text-muted-foreground">
+                <div class="mode-toggle">
                     <span>or you can </span>
                     <button
                         type="button"
-                        class="text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"
+                        class="mode-toggle-button"
                         @click="() => toggleRecoveryMode(clearErrors)"
                     >
                         {{ authConfigContent.buttonText }}
@@ -101,27 +99,28 @@ const toggleRecoveryMode = (clearErrors: () => void): void => {
         <template v-else>
             <Form
                 v-bind="store.form()"
-                class="space-y-4"
+                class="two-factor-form-fields"
                 reset-on-error
                 #default="{ errors, processing, clearErrors }"
             >
                 <Input
                     name="recovery_code"
                     type="text"
+                    class="login-input"
                     placeholder="Enter recovery code"
                     v-focus
                     required
                 />
                 <InputError :message="errors.recovery_code" />
-                <Button type="submit" class="w-full" :disabled="processing"
+                <Button type="submit" class="continue-button" :disabled="processing"
                     >Continue</Button
                 >
 
-                <div class="text-center text-sm text-muted-foreground">
+                <div class="mode-toggle">
                     <span>or you can </span>
                     <button
                         type="button"
-                        class="text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"
+                        class="mode-toggle-button"
                         @click="() => toggleRecoveryMode(clearErrors)"
                     >
                         {{ authConfigContent.buttonText }}
@@ -131,3 +130,124 @@ const toggleRecoveryMode = (clearErrors: () => void): void => {
         </template>
     </div>
 </template>
+
+<style scoped>
+.two-factor-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.two-factor-form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.otp-field {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    text-align: center;
+}
+
+.otp-input-wrapper {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+}
+
+.continue-button {
+    width: 100%;
+    height: 3rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: #0ea5e9;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.2);
+    transition: all 0.3s ease-in-out;
+}
+
+.continue-button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: #0284c7;
+    box-shadow: 0 20px 25px -5px rgba(14, 165, 233, 0.3);
+}
+
+.continue-button:focus-visible {
+    outline: 3px solid #0ea5e9;
+    outline-offset: 2px;
+}
+
+.continue-button:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+}
+
+.continue-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.login-input {
+    height: 3rem;
+    padding: 0 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid hsl(var(--border) / 0.8);
+    background: hsl(var(--background));
+    transition: all 0.2s ease-in-out;
+}
+
+.login-input:focus {
+    transform: translateY(-1px);
+    border-color: #0ea5e9;
+    outline: none;
+    box-shadow: 0 0 0 4px #e0f2fe;
+}
+
+.mode-toggle {
+    text-align: center;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+}
+
+.mode-toggle-button {
+    color: var(--foreground);
+    background: none;
+    border: 0;
+    padding: 0;
+    text-decoration: underline;
+    text-decoration-color: #d4d4d4;
+    text-underline-offset: 4px;
+    transition: color 300ms ease-out, text-decoration-color 300ms ease-out;
+    cursor: pointer;
+}
+
+.mode-toggle-button:hover,
+.mode-toggle-button:focus-visible {
+    text-decoration-color: currentColor;
+}
+
+@media (prefers-color-scheme: dark) {
+    .mode-toggle-button {
+        text-decoration-color: #737373;
+    }
+
+    .login-input:focus {
+        box-shadow: 0 0 0 4px rgba(8, 47, 73, 0.6);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .continue-button,
+    .login-input,
+    .mode-toggle-button {
+        transition: none;
+    }
+}
+</style>
