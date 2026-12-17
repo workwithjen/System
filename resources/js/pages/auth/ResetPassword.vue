@@ -88,3 +88,4 @@ const inputEmail = ref(props.email);
         </div>
     </Form>
 </template>
+
