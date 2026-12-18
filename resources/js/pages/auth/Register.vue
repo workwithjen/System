@@ -33,7 +33,9 @@ defineOptions({
     >
         <div class="grid gap-6">
             <div class="grid gap-2">
-                <Label for="name" class="font-medium text-slate-700">Name</Label>
+                <Label for="name" class="font-medium text-slate-700"
+                    >Name</Label
+                >
                 <Input
                     id="name"
                     class="border-slate-300 transition-colors focus:border-[#0ea5e9] focus:ring-[#0ea5e9]/20"
@@ -49,7 +51,9 @@ defineOptions({
             </div>
 
             <div class="grid gap-2">
-                <Label for="email" class="font-medium text-slate-700">Email address</Label>
+                <Label for="email" class="font-medium text-slate-700"
+                    >Email address</Label
+                >
                 <Input
                     id="email"
                     class="border-slate-300 transition-colors focus:border-[#0ea5e9] focus:ring-[#0ea5e9]/20"
@@ -64,7 +68,9 @@ defineOptions({
             </div>
 
             <div class="grid gap-2">
-                <Label for="password" class="font-medium text-slate-700">Password</Label>
+                <Label for="password" class="font-medium text-slate-700"
+                    >Password</Label
+                >
                 <PasswordInput
                     id="password"
                     class="border-slate-300 transition-colors focus:border-[#0ea5e9] focus:ring-[#0ea5e9]/20"
@@ -79,7 +85,11 @@ defineOptions({
             </div>
 
             <div class="grid gap-2">
-                <Label for="password_confirmation" class="font-medium text-slate-700">Confirm password</Label>
+                <Label
+                    for="password_confirmation"
+                    class="font-medium text-slate-700"
+                    >Confirm password</Label
+                >
                 <PasswordInput
                     id="password_confirmation"
                     class="border-slate-300 transition-colors focus:border-[#0ea5e9] focus:ring-[#0ea5e9]/20"

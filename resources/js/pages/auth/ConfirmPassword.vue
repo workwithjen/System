@@ -24,7 +24,9 @@ defineOptions({
 <template>
     <Head title="Confirm password" />
 
-    <div class="mx-auto w-full max-w-md space-y-6 rounded-2xl border border-sky-100 bg-white p-6 shadow-lg shadow-sky-100/60 sm:p-8">
+    <div
+        class="mx-auto w-full max-w-md space-y-6 rounded-2xl border border-sky-100 bg-white p-6 shadow-lg shadow-sky-100/60 sm:p-8"
+    >
         <PasskeyVerify
             :routes="{
                 options: confirmOptions(),

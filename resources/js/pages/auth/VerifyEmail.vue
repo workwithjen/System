@@ -27,8 +27,8 @@ defineProps<{
             v-if="status === 'verification-link-sent'"
             class="rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm font-medium text-sky-700 shadow-sm"
         >
-            A new verification link has been sent to the email address you provided
-            during registration.
+            A new verification link has been sent to the email address you
+            provided during registration.
         </div>
 
         <div
@@ -58,7 +58,8 @@ defineProps<{
             </h1>
 
             <p class="mt-2 text-sm leading-6 text-slate-500">
-                Click the verification link in the email we sent you to continue.
+                Click the verification link in the email we sent you to
+                continue.
             </p>
 
             <Form

@@ -12,7 +12,9 @@ import { register } from '@/routes';
     <div
         class="relative flex min-h-screen flex-col items-center overflow-hidden bg-[#f8fcff] p-5 text-slate-900 lg:justify-center lg:p-8 dark:bg-slate-950 dark:text-white"
     >
-        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(14,165,233,0.12),transparent_32%)] dark:bg-[radial-gradient(circle_at_top_left,rgba(14,165,233,0.18),transparent_30%)]"></div>
+        <div
+            class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(14,165,233,0.12),transparent_32%)] dark:bg-[radial-gradient(circle_at_top_left,rgba(14,165,233,0.18),transparent_30%)]"
+        ></div>
 
         <header
             class="relative z-10 mb-5 w-full max-w-83.75 text-sm lg:max-w-5xl"
@@ -52,11 +54,23 @@ import { register } from '@/routes';
                     class="flex-1 rounded-b-3xl bg-white p-6 pb-10 text-[13px] leading-5 lg:rounded-l-3xl lg:rounded-r-none lg:p-16 dark:bg-slate-900 dark:text-slate-100"
                 >
                     <div class="mb-5">
-                        <p class="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#0ea5e9]">Welcome</p>
-                        <h1 class="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-white">Let's get started</h1>
+                        <p
+                            class="mb-2 text-xs font-bold tracking-[0.18em] text-[#0ea5e9] uppercase"
+                        >
+                            Welcome
+                        </p>
+                        <h1
+                            class="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-white"
+                        >
+                            Let's get started
+                        </h1>
                     </div>
-                    <p class="mb-6 max-w-md text-sm leading-6 text-slate-600 dark:text-slate-400">
-                        Laravel has an incredibly rich ecosystem.<br class="hidden sm:block" />
+                    <p
+                        class="mb-6 max-w-md text-sm leading-6 text-slate-600 dark:text-slate-400"
+                    >
+                        Laravel has an incredibly rich ecosystem.<br
+                            class="hidden sm:block"
+                        />
                         Start by exploring the resources below.
                     </p>
                     <ul class="mb-6 grid gap-2">
@@ -67,14 +81,34 @@ import { register } from '@/routes';
                                 class="group flex items-center justify-between rounded-2xl border border-sky-100 bg-sky-50/70 px-4 py-3.5 transition hover:-translate-y-0.5 hover:border-sky-300 hover:bg-sky-50 hover:shadow-md hover:shadow-sky-100/80 dark:border-sky-900/70 dark:bg-sky-950/30 dark:hover:border-sky-700 dark:hover:bg-sky-950/50 dark:hover:shadow-sky-950/40"
                             >
                                 <span class="flex items-center gap-3">
-                                    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0ea5e9] text-sm font-bold text-white shadow-sm shadow-sky-200 dark:shadow-sky-950">1</span>
+                                    <span
+                                        class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0ea5e9] text-sm font-bold text-white shadow-sm shadow-sky-200 dark:shadow-sky-950"
+                                        >1</span
+                                    >
                                     <span>
-                                        <span class="block text-xs font-medium text-slate-500 dark:text-slate-400">Read the</span>
-                                        <span class="block font-semibold text-slate-900 transition group-hover:text-[#0284c7] dark:text-white dark:group-hover:text-sky-400">Documentation</span>
+                                        <span
+                                            class="block text-xs font-medium text-slate-500 dark:text-slate-400"
+                                            >Read the</span
+                                        >
+                                        <span
+                                            class="block font-semibold text-slate-900 transition group-hover:text-[#0284c7] dark:text-white dark:group-hover:text-sky-400"
+                                            >Documentation</span
+                                        >
                                     </span>
                                 </span>
-                                <svg width="10" height="11" viewBox="0 0 10 11" fill="none" class="h-4 w-4 text-[#0ea5e9] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">
-                                    <path d="M7.70833 6.95834V2.79167H3.54167M2.5 8L7.5 3.00001" stroke="currentColor" stroke-linecap="square" />
+                                <svg
+                                    width="10"
+                                    height="11"
+                                    viewBox="0 0 10 11"
+                                    fill="none"
+                                    class="h-4 w-4 text-[#0ea5e9] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M7.70833 6.95834V2.79167H3.54167M2.5 8L7.5 3.00001"
+                                        stroke="currentColor"
+                                        stroke-linecap="square"
+                                    />
                                 </svg>
                             </a>
                         </li>
@@ -85,14 +119,34 @@ import { register } from '@/routes';
                                 class="group flex items-center justify-between rounded-2xl border border-sky-100 bg-sky-50/70 px-4 py-3.5 transition hover:-translate-y-0.5 hover:border-sky-300 hover:bg-sky-50 hover:shadow-md hover:shadow-sky-100/80 dark:border-sky-900/70 dark:bg-sky-950/30 dark:hover:border-sky-700 dark:hover:bg-sky-950/50 dark:hover:shadow-sky-950/40"
                             >
                                 <span class="flex items-center gap-3">
-                                    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-100 text-sm font-bold text-[#0284c7] dark:bg-sky-900/60 dark:text-sky-300">2</span>
+                                    <span
+                                        class="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-100 text-sm font-bold text-[#0284c7] dark:bg-sky-900/60 dark:text-sky-300"
+                                        >2</span
+                                    >
                                     <span>
-                                        <span class="block text-xs font-medium text-slate-500 dark:text-slate-400">Watch video tutorials at</span>
-                                        <span class="block font-semibold text-slate-900 transition group-hover:text-[#0284c7] dark:text-white dark:group-hover:text-sky-400">Laracasts</span>
+                                        <span
+                                            class="block text-xs font-medium text-slate-500 dark:text-slate-400"
+                                            >Watch video tutorials at</span
+                                        >
+                                        <span
+                                            class="block font-semibold text-slate-900 transition group-hover:text-[#0284c7] dark:text-white dark:group-hover:text-sky-400"
+                                            >Laracasts</span
+                                        >
                                     </span>
                                 </span>
-                                <svg width="10" height="11" viewBox="0 0 10 11" fill="none" class="h-4 w-4 text-[#0ea5e9] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">
-                                    <path d="M7.70833 6.95834V2.79167H3.54167M2.5 8L7.5 3.00001" stroke="currentColor" stroke-linecap="square" />
+                                <svg
+                                    width="10"
+                                    height="11"
+                                    viewBox="0 0 10 11"
+                                    fill="none"
+                                    class="h-4 w-4 text-[#0ea5e9] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M7.70833 6.95834V2.79167H3.54167M2.5 8L7.5 3.00001"
+                                        stroke="currentColor"
+                                        stroke-linecap="square"
+                                    />
                                 </svg>
                             </a>
                         </li>
@@ -103,13 +157,24 @@ import { register } from '@/routes';
                         class="inline-flex items-center gap-2 rounded-xl bg-[#0ea5e9] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-sky-200/70 transition hover:-translate-y-0.5 hover:bg-[#0284c7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0ea5e9] dark:shadow-sky-950/40"
                     >
                         Deploy now
-                        <svg width="10" height="11" viewBox="0 0 10 11" fill="none" class="h-3 w-3" aria-hidden="true">
-                            <path d="M7.70833 6.95834V2.79167H3.54167M2.5 8L7.5 3.00001" stroke="currentColor" stroke-linecap="square" />
+                        <svg
+                            width="10"
+                            height="11"
+                            viewBox="0 0 10 11"
+                            fill="none"
+                            class="h-3 w-3"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M7.70833 6.95834V2.79167H3.54167M2.5 8L7.5 3.00001"
+                                stroke="currentColor"
+                                stroke-linecap="square"
+                            />
                         </svg>
                     </a>
                 </div>
                 <div
-                    class="relative -mb-px aspect-335/364 w-full shrink-0 overflow-hidden rounded-t-3xl bg-linear-to-br from-sky-100 via-[#eaf8ff] to-white lg:mb-0 lg:-ml-px lg:aspect-auto lg:w-109.5 lg:rounded-r-3xl lg:rounded-l-none dark:from-sky-950 dark:via-slate-900 dark:to-slate-950"
+                    class="relative -mb-px aspect-335/364 w-full shrink-0 overflow-hidden rounded-t-3xl bg-linear-to-br from-sky-100 via-[#eaf8ff] to-white lg:mb-0 lg:-ml-px lg:aspect-auto lg:w-109.5 lg:rounded-l-none lg:rounded-r-3xl dark:from-sky-950 dark:via-slate-900 dark:to-slate-950"
                 >
                     <!-- Laravel Logo -->
                     <svg
@@ -150,7 +215,7 @@ import { register } from '@/routes';
 
                     <!-- 13 -->
                     <svg
-                        class="relative -mt-26.4 -ml-8 w-109.5 max-w-none [--stroke-color:#0ea5e9] lg:ml-0 dark:[--stroke-color:#38bdf8]"
+                        class="-mt-26.4 relative -ml-8 w-109.5 max-w-none [--stroke-color:#0ea5e9] lg:ml-0 dark:[--stroke-color:#38bdf8]"
                         viewBox="0 0 440 392"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
@@ -396,7 +461,7 @@ import { register } from '@/routes';
                         </g>
                     </svg>
                     <div
-                        class="absolute inset-0 rounded-t-3xl ring-1 ring-inset ring-sky-200/70 lg:rounded-r-3xl lg:rounded-t-none dark:ring-sky-800/50"
+                        class="absolute inset-0 rounded-t-3xl ring-1 ring-sky-200/70 ring-inset lg:rounded-t-none lg:rounded-r-3xl dark:ring-sky-800/50"
                     ></div>
                 </div>
             </main>

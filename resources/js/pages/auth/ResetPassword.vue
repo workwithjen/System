@@ -35,9 +35,13 @@ const inputEmail = ref(props.email);
         v-slot="{ errors, processing }"
         class="mx-auto w-full max-w-md"
     >
-        <div class="grid gap-6 rounded-2xl border border-sky-100 bg-white p-6 shadow-xl shadow-sky-100/50 sm:p-8">
+        <div
+            class="grid gap-6 rounded-2xl border border-sky-100 bg-white p-6 shadow-xl shadow-sky-100/50 sm:p-8"
+        >
             <div class="grid gap-2">
-                <Label for="email" class="font-semibold text-slate-700">Email</Label>
+                <Label for="email" class="font-semibold text-slate-700"
+                    >Email</Label
+                >
                 <Input
                     id="email"
                     type="email"
@@ -47,11 +51,16 @@ const inputEmail = ref(props.email);
                     class="mt-1 block w-full border-sky-200 bg-sky-50/60 text-slate-600 focus-visible:border-[#0ea5e9] focus-visible:ring-[#0ea5e9]/25"
                     readonly
                 />
-                <InputError :message="errors.email" class="mt-1 text-[#0ea5e9]" />
+                <InputError
+                    :message="errors.email"
+                    class="mt-1 text-[#0ea5e9]"
+                />
             </div>
 
             <div class="grid gap-2">
-                <Label for="password" class="font-semibold text-slate-700">Password</Label>
+                <Label for="password" class="font-semibold text-slate-700"
+                    >Password</Label
+                >
                 <PasswordInput
                     id="password"
                     name="password"
@@ -65,7 +74,11 @@ const inputEmail = ref(props.email);
             </div>
 
             <div class="grid gap-2">
-                <Label for="password_confirmation" class="font-semibold text-slate-700">Confirm password</Label>
+                <Label
+                    for="password_confirmation"
+                    class="font-semibold text-slate-700"
+                    >Confirm password</Label
+                >
                 <PasswordInput
                     id="password_confirmation"
                     name="password_confirmation"
@@ -74,7 +87,10 @@ const inputEmail = ref(props.email);
                     placeholder="Confirm password"
                     :passwordrules="passwordRules"
                 />
-                <InputError :message="errors.password_confirmation" class="text-[#0ea5e9]" />
+                <InputError
+                    :message="errors.password_confirmation"
+                    class="text-[#0ea5e9]"
+                />
             </div>
 
             <Button

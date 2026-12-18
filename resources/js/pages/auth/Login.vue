@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { Form, Head } from '@inertiajs/vue3';
 import InputError from '@/components/InputError.vue';
@@ -121,7 +120,9 @@ defineProps<{
             </Button>
         </div>
 
-        <div class="border-t border-border/70 pt-5 text-center text-sm text-muted-foreground">
+        <div
+            class="border-t border-border/70 pt-5 text-center text-sm text-muted-foreground"
+        >
             Don't have an account?
 
             <TextLink

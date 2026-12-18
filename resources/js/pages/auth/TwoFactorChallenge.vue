@@ -50,7 +50,9 @@ const toggleRecoveryMode = (clearErrors: () => void): void => {
 <template>
     <Head title="Two-factor authentication" />
 
-    <div class="space-y-6 rounded-2xl border border-sky-100 bg-white/90 p-5 shadow-lg shadow-sky-900/5 backdrop-blur-sm dark:border-sky-900/50 dark:bg-slate-950/70 sm:p-6">
+    <div
+        class="space-y-6 rounded-2xl border border-sky-100 bg-white/90 p-5 shadow-lg shadow-sky-900/5 backdrop-blur-sm sm:p-6 dark:border-sky-900/50 dark:bg-slate-950/70"
+    >
         <template v-if="!showRecoveryInput">
             <Form
                 v-bind="store.form()"
@@ -63,7 +65,9 @@ const toggleRecoveryMode = (clearErrors: () => void): void => {
                 <div
                     class="flex flex-col items-center justify-center space-y-4 text-center"
                 >
-                    <div class="flex w-full items-center justify-center rounded-xl border border-sky-100 bg-sky-50/70 px-3 py-5 dark:border-sky-900/40 dark:bg-sky-950/20">
+                    <div
+                        class="flex w-full items-center justify-center rounded-xl border border-sky-100 bg-sky-50/70 px-3 py-5 dark:border-sky-900/40 dark:bg-sky-950/20"
+                    >
                         <InputOTP
                             id="otp"
                             v-model="code"
