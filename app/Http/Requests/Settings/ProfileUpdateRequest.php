@@ -30,4 +30,18 @@ class ProfileUpdateRequest extends FormRequest
     {
         return $this->profileRules($this->user()->id);
     }
+
+    /**
+     * Get custom validation messages for profile updates.
+     *
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'email.required' => 'Enter your email address.',
+            'email.email' => 'Enter a valid email address.',
+            'email.unique' => 'That email address is already in use.',
+        ];
+    }
 }

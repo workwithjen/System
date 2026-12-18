@@ -11,6 +11,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { edit } from '@/routes/profile';
 import { send } from '@/routes/verification';
+import SecurityController from '@/actions/App/Http/Controllers/Settings/SecurityController';
+import PasswordInput from '@/components/PasswordInput.vue';
 
 defineOptions({
     layout: {
@@ -25,6 +27,7 @@ defineOptions({
 
 const page = usePage();
 const user = computed(() => page.props.auth.user);
+const passwordRules = computed(() => page.props.passwordRules as string);
 </script>
 
 <template>
@@ -32,7 +35,7 @@ const user = computed(() => page.props.auth.user);
 
     <h1 class="sr-only">Profile settings</h1>
 
-    <div class="flex flex-col space-y-6">
+    <div class="flex flex-col space-y-6 rounded-2xl border border-sky-100 bg-white p-6 shadow-lg shadow-sky-100/40">
         <Heading
             variant="small"
             title="Profile"
@@ -42,13 +45,13 @@ const user = computed(() => page.props.auth.user);
         <Form
             v-bind="ProfileController.update.form()"
             class="space-y-6"
-            v-slot="{ errors, processing }"
+            v-slot="{ errors, processing, recentlySuccessful }"
         >
             <div class="grid gap-2">
                 <Label for="name">Name</Label>
                 <Input
                     id="name"
-                    class="mt-1 block w-full"
+                    class="mt-1 h-11 block w-full rounded-xl border-slate-300 px-4 shadow-sm transition focus:border-[#0ea5e9] focus:ring-2 focus:ring-[#0ea5e9]/20"
                     name="name"
                     :default-value="user.name"
                     required
@@ -63,7 +66,7 @@ const user = computed(() => page.props.auth.user);
                 <Input
                     id="email"
                     type="email"
-                    class="mt-1 block w-full"
+                    class="mt-1 h-11 block w-full rounded-xl border-slate-300 px-4 shadow-sm transition focus:border-[#0ea5e9] focus:ring-2 focus:ring-[#0ea5e9]/20"
                     name="email"
                     :default-value="user.email"
                     required
@@ -94,9 +97,107 @@ const user = computed(() => page.props.auth.user);
             </div>
 
             <div class="flex items-center gap-4">
-                <Button :disabled="processing" data-test="update-profile-button"
-                    >Save</Button
+                <Button
+                    type="submit"
+                    :disabled="processing"
+                    data-test="update-profile-button"
+                    class="h-11 rounded-xl bg-[#0ea5e9] px-5 font-semibold text-white shadow-md shadow-[#0ea5e9]/20 hover:bg-[#0284c7]"
                 >
+                    {{ processing ? 'Saving...' : 'Save' }}
+                </Button>
+                <p
+                    v-if="recentlySuccessful"
+                    class="text-sm font-medium text-sky-700"
+                    role="status"
+                >
+                    Profile updated.
+                </p>
+            </div>
+        </Form>
+    </div>
+
+    <div class="space-y-6 rounded-2xl border border-sky-100 bg-white p-6 shadow-lg shadow-sky-100/40">
+        <Heading
+            variant="small"
+            title="Update password"
+            description="Change the password you use to sign in"
+        />
+
+        <Form
+            v-bind="SecurityController.update.form()"
+            :options="{ preserveScroll: true }"
+            reset-on-success
+            :reset-on-error="[
+                'current_password',
+                'password',
+                'password_confirmation',
+            ]"
+            class="space-y-6"
+            v-slot="{ errors, processing, recentlySuccessful }"
+        >
+            <div class="grid gap-2">
+                <Label for="current_password" class="text-sm font-semibold text-slate-800">
+                    Current password
+                </Label>
+                <PasswordInput
+                    id="current_password"
+                    name="current_password"
+                    required
+                    autocomplete="current-password"
+                    placeholder="Enter your current password"
+                    class="h-11 rounded-xl border-slate-300 px-4 shadow-sm transition focus:border-[#0ea5e9] focus:ring-2 focus:ring-[#0ea5e9]/20"
+                />
+                <InputError :message="errors.current_password" />
+            </div>
+
+            <div class="grid gap-2">
+                <Label for="password" class="text-sm font-semibold text-slate-800">
+                    New password
+                </Label>
+                <PasswordInput
+                    id="password"
+                    name="password"
+                    required
+                    autocomplete="new-password"
+                    placeholder="Enter a new password"
+                    :passwordrules="passwordRules"
+                    class="h-11 rounded-xl border-slate-300 px-4 shadow-sm transition focus:border-[#0ea5e9] focus:ring-2 focus:ring-[#0ea5e9]/20"
+                />
+                <InputError :message="errors.password" />
+            </div>
+
+            <div class="grid gap-2">
+                <Label for="password_confirmation" class="text-sm font-semibold text-slate-800">
+                    Confirm password
+                </Label>
+                <PasswordInput
+                    id="password_confirmation"
+                    name="password_confirmation"
+                    required
+                    autocomplete="new-password"
+                    placeholder="Confirm your new password"
+                    :passwordrules="passwordRules"
+                    class="h-11 rounded-xl border-slate-300 px-4 shadow-sm transition focus:border-[#0ea5e9] focus:ring-2 focus:ring-[#0ea5e9]/20"
+                />
+                <InputError :message="errors.password_confirmation" />
+            </div>
+
+            <div class="flex items-center gap-4">
+                <Button
+                    type="submit"
+                    :disabled="processing"
+                    data-test="update-password-button"
+                    class="h-11 rounded-xl bg-[#0ea5e9] px-5 font-semibold text-white shadow-md shadow-[#0ea5e9]/20 hover:bg-[#0284c7]"
+                >
+                    {{ processing ? 'Updating...' : 'Update password' }}
+                </Button>
+                <p
+                    v-if="recentlySuccessful"
+                    class="text-sm font-medium text-sky-700"
+                    role="status"
+                >
+                    Password updated.
+                </p>
             </div>
         </Form>
     </div>

@@ -29,14 +29,15 @@ const { isCurrentOrParentUrl } = useCurrentUrl();
 </script>
 
 <template>
-    <div class="px-4 py-6">
+    <div class="min-h-[calc(100vh-4rem)] bg-slate-50 px-4 py-8 sm:px-6">
+        <div class="mx-auto max-w-5xl">
         <Heading
             title="Settings"
             description="Manage your profile and account settings"
         />
 
-        <div class="flex flex-col lg:flex-row lg:space-x-12">
-            <aside class="w-full max-w-xl lg:w-48">
+        <div class="mt-6 flex flex-col lg:flex-row lg:space-x-10">
+            <aside class="w-full max-w-xl rounded-2xl border border-sky-100 bg-white p-3 shadow-sm lg:w-52 lg:self-start">
                 <nav
                     class="flex flex-col space-y-1 space-x-0"
                     aria-label="Settings"
@@ -47,7 +48,10 @@ const { isCurrentOrParentUrl } = useCurrentUrl();
                         variant="ghost"
                         :class="[
                             'w-full justify-start',
-                            { 'bg-muted': isCurrentOrParentUrl(item.href) },
+                            {
+                                'bg-[#0ea5e9] text-white hover:bg-[#0284c7] hover:text-white':
+                                    isCurrentOrParentUrl(item.href),
+                            },
                         ]"
                         as-child
                     >
@@ -66,6 +70,7 @@ const { isCurrentOrParentUrl } = useCurrentUrl();
                     <slot />
                 </section>
             </div>
+        </div>
         </div>
     </div>
 </template>

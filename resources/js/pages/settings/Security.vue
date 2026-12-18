@@ -37,7 +37,7 @@ defineOptions({
 
     <h1 class="sr-only">Security settings</h1>
 
-    <div class="space-y-6">
+    <div class="space-y-6 rounded-2xl border border-sky-100 bg-white p-6 shadow-lg shadow-sky-100/40">
         <Heading
             variant="small"
             title="Update password"
@@ -56,14 +56,14 @@ defineOptions({
                 'current_password',
             ]"
             class="space-y-6"
-            v-slot="{ errors, processing }"
+            v-slot="{ errors, processing, recentlySuccessful }"
         >
             <div class="grid gap-2">
                 <Label for="current_password">Current password</Label>
                 <PasswordInput
                     id="current_password"
                     name="current_password"
-                    class="mt-1 block w-full"
+                    class="h-11 rounded-xl border-slate-300 px-4 shadow-sm transition focus:border-[#0ea5e9] focus:ring-2 focus:ring-[#0ea5e9]/20"
                     autocomplete="current-password"
                     placeholder="Current password"
                 />
@@ -75,7 +75,7 @@ defineOptions({
                 <PasswordInput
                     id="password"
                     name="password"
-                    class="mt-1 block w-full"
+                    class="h-11 rounded-xl border-slate-300 px-4 shadow-sm transition focus:border-[#0ea5e9] focus:ring-2 focus:ring-[#0ea5e9]/20"
                     autocomplete="new-password"
                     placeholder="New password"
                     :passwordrules="props.passwordRules"
@@ -88,7 +88,7 @@ defineOptions({
                 <PasswordInput
                     id="password_confirmation"
                     name="password_confirmation"
-                    class="mt-1 block w-full"
+                    class="h-11 rounded-xl border-slate-300 px-4 shadow-sm transition focus:border-[#0ea5e9] focus:ring-2 focus:ring-[#0ea5e9]/20"
                     autocomplete="new-password"
                     placeholder="Confirm password"
                     :passwordrules="props.passwordRules"
@@ -98,14 +98,24 @@ defineOptions({
 
             <div class="flex items-center gap-4">
                 <Button
+                    type="submit"
                     :disabled="processing"
                     data-test="update-password-button"
+                    class="bg-[#0ea5e9] text-white hover:bg-[#0284c7]"
                 >
-                    Save
+                    {{ processing ? 'Saving...' : 'Update password' }}
                 </Button>
+                <p
+                    v-if="recentlySuccessful"
+                    class="text-sm font-medium text-sky-700"
+                    role="status"
+                >
+                    Password updated.
+                </p>
             </div>
         </Form>
     </div>
+
 
     <ManageTwoFactor
         :canManageTwoFactor="canManageTwoFactor"

@@ -74,6 +74,24 @@ test('email must be unique regardless of case', function () {
         ->assertRedirect(route('profile.edit'));
 });
 
+test('email must be valid', function () {
+    $user = User::factory()->create();
+
+    $response = $this
+        ->actingAs($user)
+        ->from(route('profile.edit'))
+        ->patch(route('profile.update'), [
+            'name' => 'Test User',
+            'email' => 'not-an-email',
+        ]);
+
+    $response
+        ->assertSessionHasErrors('email')
+        ->assertRedirect(route('profile.edit'));
+
+    expect($user->refresh()->email)->not->toBe('not-an-email');
+});
+
 test('email verification status is unchanged when the email address is unchanged', function () {
     $user = User::factory()->create();
 

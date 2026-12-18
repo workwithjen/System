@@ -1,5 +1,11 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
+import { Head, Link, usePage } from '@inertiajs/vue3';
+import { computed } from 'vue';
+import { edit as editProfile } from '@/routes/profile';
+import { edit as editSecurity } from '@/routes/security';
+
+const page = usePage();
+const user = computed(() => page.props.auth.user);
 </script>
 
 <template>
@@ -12,6 +18,9 @@ import { Head } from '@inertiajs/vue3';
                 <h1 class="text-3xl font-bold tracking-tight text-slate-900">
                     Dashboard
                 </h1>
+                <p class="mt-2 text-sm text-slate-500">
+                    Welcome back, {{ user.name }}.
+                </p>
             </header>
 
             <section class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -52,12 +61,33 @@ import { Head } from '@inertiajs/vue3';
                     </div>
                 </article>
 
-                <article
-                    class="rounded-2xl bg-[#0ea5e9] p-6 text-white shadow-lg shadow-sky-200"
+                <Link
+                    :href="editProfile()"
+                    class="group rounded-2xl bg-[#0ea5e9] p-6 text-white shadow-lg shadow-sky-200 transition hover:-translate-y-0.5 hover:bg-[#0284c7]"
                 >
                     <p class="text-sm font-medium text-sky-100">Account</p>
-                    <p class="mt-3 text-2xl font-bold">All systems go</p>
-                </article>
+                    <p class="mt-3 text-2xl font-bold">Profile settings</p>
+                    <p class="mt-2 text-sm text-sky-100">
+                        Update your name and email
+                    </p>
+                </Link>
+            </section>
+
+            <section class="mt-6">
+                <Link
+                    :href="editSecurity()"
+                    class="flex items-center justify-between rounded-2xl border border-sky-100 bg-white p-5 shadow-sm transition hover:border-sky-300 hover:shadow-md"
+                >
+                    <div>
+                        <p class="font-semibold text-slate-900">Security settings</p>
+                        <p class="mt-1 text-sm text-slate-500">
+                            Change your password or manage account security
+                        </p>
+                    </div>
+                    <span class="text-sm font-semibold text-[#0ea5e9]">
+                        Manage
+                    </span>
+                </Link>
             </section>
         </div>
     </main>

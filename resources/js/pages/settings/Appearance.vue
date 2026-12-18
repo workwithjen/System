@@ -21,7 +21,7 @@ defineOptions({
 
     <h1 class="sr-only">Appearance settings</h1>
 
-    <div class="space-y-6">
+    <div class="space-y-6 rounded-2xl border border-sky-100 bg-white p-6 shadow-lg shadow-sky-100/40">
         <Heading
             variant="small"
             title="Appearance settings"
