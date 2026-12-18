@@ -17,7 +17,6 @@ test('reset password link screen can be rendered', function () {
     $response->assertOk();
 });
 
-
 test('reset password link can be requested', function () {
     Notification::fake();
 
@@ -89,11 +88,9 @@ test('password can be reset with valid token', function () {
 
             $user->refresh();
 
-        
             expect($user->password)
                 ->not->toBe($oldPasswordHash);
 
-       
             expect(Hash::check(
                 $newPassword,
                 $user->password
@@ -110,7 +107,6 @@ test('password can be reset with valid token', function () {
         }
     );
 });
-
 
 test('password cannot be reset with invalid token', function () {
     $user = User::factory()->create();
