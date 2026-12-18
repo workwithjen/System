@@ -24,139 +24,57 @@ defineOptions({
 <template>
     <Head title="Confirm password" />
 
-    <PasskeyVerify
-        :routes="{
-            options: confirmOptions(),
-            submit: confirmStore(),
-        }"
-        label="Confirm with passkey"
-        loading-label="Confirming..."
-        separator="Or confirm with password"
-    />
+    <div class="mx-auto w-full max-w-md space-y-6 rounded-2xl border border-sky-100 bg-white p-6 shadow-lg shadow-sky-100/60 sm:p-8">
+        <PasskeyVerify
+            :routes="{
+                options: confirmOptions(),
+                submit: confirmStore(),
+            }"
+            label="Confirm with passkey"
+            loading-label="Confirming..."
+            separator="Or confirm with password"
+            class="[&_[role=separator]]:text-sky-700 [&_[role=separator]]:before:bg-sky-200 [&_[role=separator]]:after:bg-sky-200"
+        />
 
-    <Form
-        v-bind="store.form()"
-        reset-on-success
-        v-slot="{ errors, processing }"
-        class="login-form confirm-password-form"
-    >
-        <div class="form-stack">
-            <div class="password-field-grid">
-                <Label htmlFor="password">Password</Label>
-                <PasswordInput
-                    id="password"
-                    name="password"
-                    class="password-field"
-                    required
-                    autocomplete="current-password"
-                    autofocus
-                />
+        <Form
+            v-bind="store.form()"
+            reset-on-success
+            v-slot="{ errors, processing }"
+        >
+            <div class="space-y-6">
+                <div class="grid gap-2">
+                    <Label
+                        htmlFor="password"
+                        class="text-sm font-semibold text-slate-800"
+                    >
+                        Password
+                    </Label>
+                    <PasswordInput
+                        id="password"
+                        name="password"
+                        class="mt-1 block w-full rounded-lg border-sky-200 px-3 py-2.5 text-slate-900 transition focus:border-[#0ea5e9] focus:ring-2 focus:ring-[#0ea5e9]/20"
+                        required
+                        autocomplete="current-password"
+                        autofocus
+                    />
 
-                <InputError :message="errors.password" />
+                    <InputError
+                        :message="errors.password"
+                        class="text-sm text-red-600"
+                    />
+                </div>
+
+                <div class="flex items-center">
+                    <Button
+                        class="w-full cursor-pointer rounded-lg bg-[#0ea5e9] py-2.5 font-semibold text-white shadow-md shadow-sky-200 transition hover:bg-sky-600 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-[#0ea5e9] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                        :disabled="processing"
+                        data-test="confirm-password-button"
+                    >
+                        <Spinner v-if="processing" class="text-white" />
+                        Confirm password
+                    </Button>
+                </div>
             </div>
-
-            <div class="confirm-password-actions">
-                <Button
-                    class="confirm-password-button"
-                    :disabled="processing"
-                    data-test="confirm-password-button"
-                >
-                    <Spinner v-if="processing" />
-                    Confirm password
-                </Button>
-            </div>
-        </div>
-    </Form>
+        </Form>
+    </div>
 </template>
-
-<style>
-.login-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1.75rem;
-    animation: fadeIn 0.5s ease-in-out;
-}
-
-.form-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-}
-
-.password-field-grid {
-    display: grid;
-    gap: 0.625rem;
-}
-
-.password-field {
-    display: block;
-    width: 100%;
-    height: 3rem;
-    margin-top: 0.25rem;
-    padding: 0 1rem;
-    border-radius: 0.5rem;
-    transition: all 0.2s ease-in-out;
-}
-
-.password-field:focus {
-    transform: translateY(-1px);
-    border-color: #0ea5e9;
-    outline: none;
-    box-shadow: 0 0 0 4px #e0f2fe;
-}
-
-.confirm-password-actions {
-    display: flex;
-    align-items: center;
-}
-
-.confirm-password-button {
-    width: 100%;
-    height: 3rem;
-    border: 0;
-    border-radius: 0.5rem;
-    background: #0ea5e9;
-    color: #fff;
-    font-size: 1rem;
-    font-weight: 600;
-    box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.2);
-    transition: all 0.3s ease-in-out;
-}
-
-.confirm-password-button:hover:not(:disabled) {
-    transform: translateY(-1px);
-    background: #0284c7;
-    box-shadow: 0 20px 25px -5px rgba(14, 165, 233, 0.3);
-}
-
-.confirm-password-button:focus-visible {
-    outline: 3px solid #0ea5e9;
-    outline-offset: 2px;
-}
-
-.confirm-password-button:active:not(:disabled) {
-    transform: translateY(0) scale(0.98);
-}
-
-:global(.dark) .password-field:focus {
-    box-shadow: 0 0 0 4px rgba(8, 47, 73, 0.6);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .login-form,
-    .password-field,
-    .confirm-password-button {
-        animation: none;
-        transition: none;
-    }
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-}
-</style>

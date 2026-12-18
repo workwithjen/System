@@ -10,147 +10,110 @@ import { register } from '@/routes';
         <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
     </Head>
     <div
-        class="flex min-h-screen flex-col items-center bg-[#FDFDFC] p-6 text-[#1b1b18] lg:justify-center lg:p-8 dark:bg-[#0a0a0a]"
+        class="relative flex min-h-screen flex-col items-center overflow-hidden bg-[#f8fcff] p-5 text-slate-900 lg:justify-center lg:p-8 dark:bg-slate-950 dark:text-white"
     >
+        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(14,165,233,0.12),transparent_32%)] dark:bg-[radial-gradient(circle_at_top_left,rgba(14,165,233,0.18),transparent_30%)]"></div>
+
         <header
-            class="mb-6 w-full max-w-[335px] text-sm not-has-[nav]:hidden lg:max-w-4xl"
+            class="relative z-10 mb-5 w-full max-w-83.75 text-sm lg:max-w-5xl"
         >
-            <nav class="flex items-center justify-end gap-4">
+            <nav class="flex items-center justify-end gap-2 sm:gap-3">
                 <Link
                     v-if="$page.props.auth.user"
                     :href="dashboard()"
-                    class="inline-block rounded-sm border border-[#19140035] px-5 py-1.5 text-sm leading-normal text-[#1b1b18] hover:border-[#1915014a] dark:border-[#3E3E3A] dark:text-[#EDEDEC] dark:hover:border-[#62605b]"
+                    class="inline-flex items-center rounded-xl border border-sky-200/80 bg-white/90 px-4 py-2 font-semibold text-slate-700 shadow-sm backdrop-blur transition hover:border-[#0ea5e9] hover:text-[#0284c7] dark:border-sky-800/80 dark:bg-slate-900/90 dark:text-slate-100"
                 >
                     Dashboard
                 </Link>
                 <template v-else>
                     <Link
                         :href="login()"
-                        class="inline-block rounded-sm border border-transparent px-5 py-1.5 text-sm leading-normal text-[#1b1b18] hover:border-[#19140035] dark:text-[#EDEDEC] dark:hover:border-[#3E3E3A]"
+                        class="inline-flex items-center rounded-xl px-4 py-2 font-semibold text-slate-600 transition hover:bg-sky-100/70 hover:text-[#0284c7] dark:text-slate-300 dark:hover:bg-sky-950/60"
                     >
                         Log in
                     </Link>
                     <Link
                         :href="register()"
-                        class="inline-block rounded-sm border border-[#19140035] px-5 py-1.5 text-sm leading-normal text-[#1b1b18] hover:border-[#1915014a] dark:border-[#3E3E3A] dark:text-[#EDEDEC] dark:hover:border-[#62605b]"
+                        class="inline-flex items-center rounded-xl bg-[#0ea5e9] px-4 py-2 font-semibold text-white shadow-lg shadow-sky-200/70 transition hover:-translate-y-0.5 hover:bg-[#0284c7] dark:bg-sky-500 dark:shadow-sky-950/40"
                     >
                         Register
                     </Link>
                 </template>
             </nav>
         </header>
+
         <div
-            class="flex w-full items-center justify-center opacity-100 transition-opacity duration-750 lg:grow starting:opacity-0"
+            class="relative z-10 flex w-full items-center justify-center opacity-100 transition-opacity duration-750 lg:grow starting:opacity-0"
         >
             <main
-                class="flex w-full max-w-[335px] flex-col-reverse overflow-hidden rounded-lg lg:max-w-4xl lg:flex-row"
+                class="flex w-full max-w-83.75 flex-col-reverse overflow-hidden rounded-3xl border border-sky-100 bg-white shadow-[0_24px_60px_-30px_rgba(14,165,233,0.35)] lg:max-w-5xl lg:flex-row dark:border-sky-900/60 dark:bg-slate-900 dark:shadow-black/40"
             >
                 <div
-                    class="flex-1 rounded-br-lg rounded-bl-lg bg-white p-6 pb-12 text-[13px] leading-[20px] shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.16)] lg:rounded-tl-lg lg:rounded-br-none lg:p-20 dark:bg-[#161615] dark:text-[#EDEDEC] dark:shadow-[inset_0px_0px_0px_1px_#fffaed2d]"
+                    class="flex-1 rounded-b-3xl bg-white p-6 pb-10 text-[13px] leading-5 lg:rounded-l-3xl lg:rounded-r-none lg:p-16 dark:bg-slate-900 dark:text-slate-100"
                 >
-                    <h1 class="mb-1 font-medium">Let's get started</h1>
-                    <p class="mb-2 text-[#706f6c] dark:text-[#A1A09A]">
-                        Laravel has an incredibly rich ecosystem. <br />We
-                        suggest starting with the following.
+                    <div class="mb-5">
+                        <p class="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#0ea5e9]">Welcome</p>
+                        <h1 class="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-white">Let's get started</h1>
+                    </div>
+                    <p class="mb-6 max-w-md text-sm leading-6 text-slate-600 dark:text-slate-400">
+                        Laravel has an incredibly rich ecosystem.<br class="hidden sm:block" />
+                        Start by exploring the resources below.
                     </p>
-                    <ul class="mb-4 flex flex-col lg:mb-6">
-                        <li
-                            class="relative flex items-center gap-4 py-2 before:absolute before:top-1/2 before:bottom-0 before:left-[0.4rem] before:border-l before:border-[#e3e3e0] dark:before:border-[#3E3E3A]"
-                        >
-                            <span
-                                class="relative bg-white py-1 dark:bg-[#161615]"
-                            >
-                                <span
-                                    class="flex h-3.5 w-3.5 items-center justify-center rounded-full border border-[#e3e3e0] bg-[#FDFDFC] shadow-[0px_0px_1px_0px_rgba(0,0,0,0.03),0px_1px_2px_0px_rgba(0,0,0,0.06)] dark:border-[#3E3E3A] dark:bg-[#161615]"
-                                >
-                                    <span
-                                        class="h-1.5 w-1.5 rounded-full bg-[#dbdbd7] dark:bg-[#3E3E3A]"
-                                    />
-                                </span>
-                            </span>
-                            <span>
-                                Read the
-                                <a
-                                    href="https://laravel.com/docs"
-                                    target="_blank"
-                                    class="ml-1 inline-flex items-center space-x-1 font-medium text-[#f53003] underline underline-offset-4 dark:text-[#FF4433]"
-                                >
-                                    <span>Documentation</span>
-                                    <svg
-                                        width="10"
-                                        height="11"
-                                        viewBox="0 0 10 11"
-                                        fill="none"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        class="h-2.5 w-2.5"
-                                    >
-                                        <path
-                                            d="M7.70833 6.95834V2.79167H3.54167M2.5 8L7.5 3.00001"
-                                            stroke="currentColor"
-                                            stroke-linecap="square"
-                                        />
-                                    </svg>
-                                </a>
-                            </span>
-                        </li>
-                        <li
-                            class="relative flex items-center gap-4 py-2 before:absolute before:top-0 before:bottom-1/2 before:left-[0.4rem] before:border-l before:border-[#e3e3e0] dark:before:border-[#3E3E3A]"
-                        >
-                            <span
-                                class="relative bg-white py-1 dark:bg-[#161615]"
-                            >
-                                <span
-                                    class="flex h-3.5 w-3.5 items-center justify-center rounded-full border border-[#e3e3e0] bg-[#FDFDFC] shadow-[0px_0px_1px_0px_rgba(0,0,0,0.03),0px_1px_2px_0px_rgba(0,0,0,0.06)] dark:border-[#3E3E3A] dark:bg-[#161615]"
-                                >
-                                    <span
-                                        class="h-1.5 w-1.5 rounded-full bg-[#dbdbd7] dark:bg-[#3E3E3A]"
-                                    />
-                                </span>
-                            </span>
-                            <span>
-                                Watch video tutorials at
-                                <a
-                                    href="https://laracasts.com"
-                                    target="_blank"
-                                    class="ml-1 inline-flex items-center space-x-1 font-medium text-[#f53003] underline underline-offset-4 dark:text-[#FF4433]"
-                                >
-                                    <span>Laracasts</span>
-                                    <svg
-                                        width="10"
-                                        height="11"
-                                        viewBox="0 0 10 11"
-                                        fill="none"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        class="h-2.5 w-2.5"
-                                    >
-                                        <path
-                                            d="M7.70833 6.95834V2.79167H3.54167M2.5 8L7.5 3.00001"
-                                            stroke="currentColor"
-                                            stroke-linecap="square"
-                                        />
-                                    </svg>
-                                </a>
-                            </span>
-                        </li>
-                    </ul>
-                    <ul class="flex gap-3 text-sm leading-normal">
+                    <ul class="mb-6 grid gap-2">
                         <li>
                             <a
-                                href="https://cloud.laravel.com"
+                                href="https://laravel.com/docs"
                                 target="_blank"
-                                class="inline-block rounded-sm border border-black bg-[#1b1b18] px-5 py-1.5 text-sm leading-normal text-white hover:border-black hover:bg-black dark:border-[#eeeeec] dark:bg-[#eeeeec] dark:text-[#1C1C1A] dark:hover:border-white dark:hover:bg-white"
+                                class="group flex items-center justify-between rounded-2xl border border-sky-100 bg-sky-50/70 px-4 py-3.5 transition hover:-translate-y-0.5 hover:border-sky-300 hover:bg-sky-50 hover:shadow-md hover:shadow-sky-100/80 dark:border-sky-900/70 dark:bg-sky-950/30 dark:hover:border-sky-700 dark:hover:bg-sky-950/50 dark:hover:shadow-sky-950/40"
                             >
-                                Deploy now
+                                <span class="flex items-center gap-3">
+                                    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0ea5e9] text-sm font-bold text-white shadow-sm shadow-sky-200 dark:shadow-sky-950">1</span>
+                                    <span>
+                                        <span class="block text-xs font-medium text-slate-500 dark:text-slate-400">Read the</span>
+                                        <span class="block font-semibold text-slate-900 transition group-hover:text-[#0284c7] dark:text-white dark:group-hover:text-sky-400">Documentation</span>
+                                    </span>
+                                </span>
+                                <svg width="10" height="11" viewBox="0 0 10 11" fill="none" class="h-4 w-4 text-[#0ea5e9] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">
+                                    <path d="M7.70833 6.95834V2.79167H3.54167M2.5 8L7.5 3.00001" stroke="currentColor" stroke-linecap="square" />
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href="https://laracasts.com"
+                                target="_blank"
+                                class="group flex items-center justify-between rounded-2xl border border-sky-100 bg-sky-50/70 px-4 py-3.5 transition hover:-translate-y-0.5 hover:border-sky-300 hover:bg-sky-50 hover:shadow-md hover:shadow-sky-100/80 dark:border-sky-900/70 dark:bg-sky-950/30 dark:hover:border-sky-700 dark:hover:bg-sky-950/50 dark:hover:shadow-sky-950/40"
+                            >
+                                <span class="flex items-center gap-3">
+                                    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-100 text-sm font-bold text-[#0284c7] dark:bg-sky-900/60 dark:text-sky-300">2</span>
+                                    <span>
+                                        <span class="block text-xs font-medium text-slate-500 dark:text-slate-400">Watch video tutorials at</span>
+                                        <span class="block font-semibold text-slate-900 transition group-hover:text-[#0284c7] dark:text-white dark:group-hover:text-sky-400">Laracasts</span>
+                                    </span>
+                                </span>
+                                <svg width="10" height="11" viewBox="0 0 10 11" fill="none" class="h-4 w-4 text-[#0ea5e9] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">
+                                    <path d="M7.70833 6.95834V2.79167H3.54167M2.5 8L7.5 3.00001" stroke="currentColor" stroke-linecap="square" />
+                                </svg>
                             </a>
                         </li>
                     </ul>
+                    <a
+                        href="https://cloud.laravel.com"
+                        target="_blank"
+                        class="inline-flex items-center gap-2 rounded-xl bg-[#0ea5e9] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-sky-200/70 transition hover:-translate-y-0.5 hover:bg-[#0284c7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0ea5e9] dark:shadow-sky-950/40"
+                    >
+                        Deploy now
+                        <svg width="10" height="11" viewBox="0 0 10 11" fill="none" class="h-3 w-3" aria-hidden="true">
+                            <path d="M7.70833 6.95834V2.79167H3.54167M2.5 8L7.5 3.00001" stroke="currentColor" stroke-linecap="square" />
+                        </svg>
+                    </a>
                 </div>
                 <div
-                    class="relative -mb-px aspect-[335/364] w-full shrink-0 overflow-hidden rounded-t-lg bg-[#fff2f2] lg:mb-0 lg:-ml-px lg:aspect-auto lg:w-[438px] lg:rounded-t-none lg:rounded-r-lg dark:bg-[#1D0002]"
+                    class="relative -mb-px aspect-335/364 w-full shrink-0 overflow-hidden rounded-t-3xl bg-linear-to-br from-sky-100 via-[#eaf8ff] to-white lg:mb-0 lg:-ml-px lg:aspect-auto lg:w-109.5 lg:rounded-r-3xl lg:rounded-l-none dark:from-sky-950 dark:via-slate-900 dark:to-slate-950"
                 >
                     <!-- Laravel Logo -->
                     <svg
-                        class="w-full max-w-none translate-y-0 text-[#F53003] opacity-100 transition-all duration-750 dark:text-[#F61500] starting:opacity-0 motion-safe:starting:translate-y-6"
+                        class="w-full max-w-none translate-y-0 text-[#0ea5e9] opacity-100 transition-all duration-750 dark:text-sky-400 starting:opacity-0 motion-safe:starting:translate-y-6"
                         viewBox="0 0 438 104"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
@@ -187,13 +150,13 @@ import { register } from '@/routes';
 
                     <!-- 13 -->
                     <svg
-                        class="relative -mt-[6.6rem] -ml-8 w-[438px] max-w-none [--stroke-color:#1B1B18] lg:ml-0 dark:[--stroke-color:#FF750F]"
+                        class="relative -mt-26.4 -ml-8 w-109.5 max-w-none [--stroke-color:#0ea5e9] lg:ml-0 dark:[--stroke-color:#38bdf8]"
                         viewBox="0 0 440 392"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
                     >
                         <g
-                            class="text-[#1B1B18] opacity-100 mix-blend-darken transition-all delay-300 duration-750 dark:text-black dark:mix-blend-normal starting:opacity-0"
+                            class="text-sky-950 opacity-100 mix-blend-multiply transition-all delay-300 duration-750 dark:text-sky-950 dark:mix-blend-normal starting:opacity-0"
                         >
                             <mask
                                 id="path-1-mask"
@@ -241,7 +204,7 @@ import { register } from '@/routes';
                         </g>
 
                         <g
-                            class="text-[#F3BEC7] opacity-100 transition-all delay-400 duration-750 dark:text-[#4B0600] starting:opacity-0 motion-safe:starting:-translate-x-[26px]"
+                            class="text-sky-200 opacity-100 transition-all delay-400 duration-750 dark:text-sky-900 starting:opacity-0 motion-safe:starting:-translate-x-6.5"
                         >
                             <mask
                                 id="path-2-mask"
@@ -289,7 +252,7 @@ import { register } from '@/routes';
                         </g>
 
                         <g
-                            class="text-[#F8B803] opacity-100 mix-blend-color transition-all delay-400 duration-750 dark:text-[#391800] dark:mix-blend-hard-light starting:opacity-0 motion-safe:starting:-translate-x-[51px]"
+                            class="text-sky-300 opacity-100 mix-blend-multiply transition-all delay-400 duration-750 dark:text-sky-800 dark:mix-blend-hard-light starting:opacity-0 motion-safe:starting:-translate-x-12.75"
                         >
                             <mask
                                 id="path-3-mask"
@@ -337,7 +300,7 @@ import { register } from '@/routes';
                         </g>
 
                         <g
-                            class="text-[#F3BEC7] opacity-100 mix-blend-multiply transition-all delay-400 duration-750 dark:text-[#733000] dark:mix-blend-normal starting:opacity-0 motion-safe:starting:-translate-x-[78px]"
+                            class="text-sky-100 opacity-100 mix-blend-multiply transition-all delay-400 duration-750 dark:text-sky-800 dark:mix-blend-normal starting:opacity-0 motion-safe:starting:-translate-x-19.5"
                         >
                             <mask
                                 id="path-4-mask"
@@ -385,7 +348,7 @@ import { register } from '@/routes';
                         </g>
 
                         <g
-                            class="text-[#F3BEC7] opacity-100 mix-blend-hard-light transition-all delay-400 duration-750 dark:text-[#4B0600] starting:opacity-0 motion-safe:starting:-translate-x-[102px]"
+                            class="text-sky-200 opacity-100 mix-blend-multiply transition-all delay-400 duration-750 dark:text-sky-900 starting:opacity-0 motion-safe:starting:-translate-x-25.5"
                         >
                             <mask
                                 id="path-5-mask"
@@ -433,7 +396,7 @@ import { register } from '@/routes';
                         </g>
                     </svg>
                     <div
-                        class="absolute inset-0 rounded-t-lg shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.16)] lg:rounded-t-none lg:rounded-r-lg dark:shadow-[inset_0px_0px_0px_1px_#fffaed2d]"
+                        class="absolute inset-0 rounded-t-3xl ring-1 ring-inset ring-sky-200/70 lg:rounded-r-3xl lg:rounded-t-none dark:ring-sky-800/50"
                     ></div>
                 </div>
             </main>
